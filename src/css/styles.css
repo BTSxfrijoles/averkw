@@ -1,0 +1,74 @@
+/* Estilos base */
+body {
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(180deg, #fff8fb 0%, #fffefc 100%);
+    color: #333;
+}
+
+/* Encabezado centrado */
+header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* H1 romántico y con animación suave */
+h1 {
+    font-size: 2.6rem;
+    line-height: 1.1;
+    margin: 0.5rem 1rem;
+    padding: 0.25rem 0.5rem;
+    background: linear-gradient(90deg, #ff6b6b, #ff9a9e, #ffd1dc, #ffb3d9);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    letter-spacing: 0.5px;
+    text-align: center;
+    position: relative;
+    /* combinamos movimiento y brillo */
+    animation: floatPulse 4s ease-in-out infinite, rainbow 6s linear infinite;
+    filter: drop-shadow(0 8px 18px rgba(255, 105, 180, 0.12));
+}
+
+/* Corazón animado al lado del texto */
+h1::after {
+    content: " ♥";
+    color: #ff3b6b;
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-weight: 700;
+    transform-origin: center;
+    animation: beat 1s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes floatPulse {
+    0%   { transform: translateY(0) scale(1); }
+    50%  { transform: translateY(-8px) scale(1.06); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes rainbow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes beat {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    60%  { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Ajustes responsivos */
+@media (max-width: 480px) {
+    h1 { font-size: 1.8rem; }
+}
